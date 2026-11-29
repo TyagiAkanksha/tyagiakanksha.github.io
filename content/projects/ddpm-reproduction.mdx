@@ -1,6 +1,6 @@
 ---
 title: "Reproducing Denoising Diffusion Probabilistic Models"
-summary: "Reproduced the DDPM paper on CIFAR-10, then trained it to generate handwritten digits and textures."
+summary: "Reproduced the DDPM paper, starting on CIFAR-10, then trained it to generate handwritten digits and textures."
 role: "MS coursework · University of Arkansas"
 dates: "Spring 2024"
 team: "Team of 2"
@@ -38,8 +38,8 @@ Langevin dynamics, two known techniques. Those are the paper's results.
 
 We were a team of two in an MS course.
 
-- **CIFAR-10.** We first reproduced the paper's image generation on
-  CIFAR-10, the small color image dataset the paper itself uses.
+- **CIFAR-10.** We started on CIFAR-10, the small color image dataset the
+  paper itself uses.
 - **New datasets.** We then trained DDPM on two other datasets: MNIST, to
   generate handwritten digits, and the Amsterdam Library of Textures (ALOT),
   in its quarter resolution version of 384 by 256 pixels, to generate
@@ -54,7 +54,7 @@ We were a team of two in an MS course.
 
 ## What we found
 
-After the CIFAR-10 reproduction, one U-Net design and one set of training
+After CIFAR-10, one U-Net design and one set of training
 settings ran on both MNIST, whose digits have a single gray channel, and the
 color textures of ALOT. Both trained for 40 epochs with the same noise
 schedule and produced the sample grids and generation videos described above.
