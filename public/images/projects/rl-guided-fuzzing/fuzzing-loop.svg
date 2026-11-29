@@ -28,9 +28,9 @@
 
   <!-- Action -->
   <rect class="ctr" x="360.5" y="0.5" width="317" height="140" rx="7"/>
-  <text class="t" x="372" y="24">Action, on every step</text>
-  <text class="s" x="372" y="44">a mutation and the parameter it applies to,</text>
-  <text class="s" x="372" y="62">one of six mutators:</text>
+  <text class="t" x="372" y="24">Action, in each mutation round</text>
+  <text class="s" x="372" y="44">several parameters, each with its own</text>
+  <text class="s" x="372" y="62">mutation, chosen from six mutators:</text>
   <text class="s" x="372" y="84">flip one bit, flip several bits,</text>
   <text class="s" x="372" y="102">replace a byte, erase a byte,</text>
   <text class="s" x="372" y="120">insert a random byte, shuffle the bytes</text>
@@ -40,7 +40,7 @@
   <!-- Fuzzing harness -->
   <rect class="main" x="360.5" y="182.5" width="317" height="258" rx="9"/>
   <text class="host" x="374" y="206">Fuzzing harness</text>
-  <text class="s" x="374" y="226">applies the mutation to the</text>
+  <text class="s" x="374" y="226">applies the mutations to the</text>
   <text class="s" x="374" y="244">configuration and runs the target</text>
 
   <rect class="ctr" x="374.5" y="258.5" width="289" height="86" rx="6"/>
