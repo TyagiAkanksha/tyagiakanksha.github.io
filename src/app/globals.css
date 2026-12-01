@@ -5,32 +5,33 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /* ---------------------------------------------------------------------------
-   v1 palette — white/ink neutrals, teal accent (all pairings verified AA)
+   Writer's page palette: black on white, grey for secondary text. "accent"
+   is kept as a token name so older classes follow, but it is the text color.
 --------------------------------------------------------------------------- */
 :root {
   --bg: #ffffff;
-  --surface: #f9f9f9;
-  --fg: #333333;
-  --muted: #555555;
-  --faint: #717171;
-  --line: #ebebeb;
-  --accent: #0f766e;
-  --accent-strong: #0c5d57;
-  --accent-soft: rgba(15, 118, 110, 0.08);
-  --ring: rgba(15, 118, 110, 0.45);
+  --surface: #f7f7f7;
+  --fg: #111111;
+  --muted: #666666;
+  --faint: #999999;
+  --line: #eaeaea;
+  --accent: #111111;
+  --accent-strong: #000000;
+  --accent-soft: rgba(0, 0, 0, 0.05);
+  --ring: rgba(0, 0, 0, 0.35);
 }
 
 [data-theme="dark"] {
-  --bg: #1a1a1a;
-  --surface: #242424;
-  --fg: #e0e0e0;
-  --muted: #a8a8a8;
-  --faint: #8c8c8c;
-  --line: #2f2f2f;
-  --accent: #2dd4bf;
-  --accent-strong: #5eead4;
-  --accent-soft: rgba(45, 212, 191, 0.1);
-  --ring: rgba(45, 212, 191, 0.5);
+  --bg: #161616;
+  --surface: #1f1f1f;
+  --fg: #e8e8e8;
+  --muted: #9a9a9a;
+  --faint: #777777;
+  --line: #2a2a2a;
+  --accent: #e8e8e8;
+  --accent-strong: #ffffff;
+  --accent-soft: rgba(255, 255, 255, 0.06);
+  --ring: rgba(255, 255, 255, 0.4);
 }
 
 @theme inline {
@@ -43,9 +44,22 @@
   --color-accent: var(--accent);
   --color-accent-strong: var(--accent-strong);
   --color-accent-soft: var(--accent-soft);
-  --font-display: var(--font-quicksand);
-  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-display: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-newsreader), Georgia, serif;
+  /* Small labels only; code keeps its own monospace stack in .prose-v1 */
+  --font-mono: var(--font-inter), system-ui, sans-serif;
+}
+
+/* Plain underlined link for anything outside the prose */
+.link {
+  text-decoration: underline;
+  text-decoration-color: var(--faint);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 150ms ease;
+}
+
+.link:hover {
+  text-decoration-color: var(--fg);
 }
 
 /* Smooth in-page scrolling only after user interaction (:focus-within) —
@@ -57,7 +71,7 @@ html:focus-within {
 body {
   background: var(--bg);
   color: var(--fg);
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-newsreader), Georgia, serif;
   -webkit-font-smoothing: antialiased;
   transition: background-color 200ms ease, color 200ms ease;
 }
@@ -79,18 +93,18 @@ body {
 }
 
 /* -------------------------------------------------------------------------
-   Case-study prose — Quicksand headings, sans body, teal links
+   Case-study prose: Newsreader throughout, plain underlined links
 ------------------------------------------------------------------------- */
 .prose-v1 {
   --tw-prose-body: var(--fg);
   --tw-prose-headings: var(--fg);
   --tw-prose-links: var(--accent);
   --tw-prose-bold: var(--fg);
-  --tw-prose-counters: var(--accent);
-  --tw-prose-bullets: var(--accent);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-bullets: var(--muted);
   --tw-prose-hr: var(--line);
   --tw-prose-quotes: var(--muted);
-  --tw-prose-quote-borders: var(--accent);
+  --tw-prose-quote-borders: var(--line);
   --tw-prose-code: var(--fg);
   --tw-prose-pre-code: var(--fg);
   --tw-prose-pre-bg: var(--surface);
@@ -101,19 +115,18 @@ body {
 
 .prose-v1 h2,
 .prose-v1 h3 {
-  font-family: var(--font-quicksand), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-weight: 500;
 }
 
 .prose-v1 a {
-  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  text-decoration-color: var(--faint);
   text-underline-offset: 3px;
-  transition: color 150ms ease;
+  transition: text-decoration-color 150ms ease;
 }
 
 .prose-v1 a:hover {
-  color: var(--accent-strong);
+  text-decoration-color: var(--fg);
 }
 
 .prose-v1 code {
@@ -167,7 +180,7 @@ body {
 }
 
 .prose-v1 .mdx-table-scroll thead th {
-  font-family: var(--font-quicksand), sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
   font-weight: 600;
   color: var(--fg);
   background: var(--surface);

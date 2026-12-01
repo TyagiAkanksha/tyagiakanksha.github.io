@@ -1,13 +1,20 @@
 import type { Metadata } from "next";
-import { Quicksand } from "next/font/google";
+import { Inter, Newsreader } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { site } from "@/data/site";
 import "./globals.css";
 
-const quicksand = Quicksand({
-  variable: "--font-quicksand",
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
@@ -41,7 +48,7 @@ export default function RootLayout({
 }>) {
   return (
     // suppressHydrationWarning: next-themes mutates <html data-theme> pre-paint
-    <html lang="en" suppressHydrationWarning className={quicksand.variable}>
+    <html lang="en" suppressHydrationWarning className={`${newsreader.variable} ${inter.variable}`}>
       <body>
         <ThemeProvider>{children}</ThemeProvider>
       </body>
