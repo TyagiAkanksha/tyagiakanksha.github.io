@@ -102,6 +102,14 @@ export function getProjectsByShelf(): Record<ShelfId, Project[]> {
   return byShelf;
 }
 
+const YEAR = /\b(19|20)\d{2}\b/g;
+
+/** The last four-digit year in a dates string: "Jan 2024 – May 2026" → "2026". */
+export function projectYear(dates: string): string {
+  const years = dates.match(YEAR) ?? [];
+  return years.at(-1) ?? "";
+}
+
 export function getProjectBySlug(slug: string): Project | undefined {
   return getAllProjects().find((p) => p.slug === slug);
 }
