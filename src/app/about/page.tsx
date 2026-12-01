@@ -8,6 +8,11 @@ import { projectYear, yearRange } from "@/lib/content";
 export const metadata: Metadata = {
   title: "About",
   alternates: { canonical: "/about" },
+  openGraph: {
+    title: "About · Akanksha Tyagi",
+    url: "/about",
+    images: ["/og.png"],
+  },
 };
 
 /** One row: text on the left, years on the right. */

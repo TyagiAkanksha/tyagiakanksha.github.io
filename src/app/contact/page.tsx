@@ -4,6 +4,11 @@ import { site } from "@/data/site";
 export const metadata: Metadata = {
   title: "Contact",
   alternates: { canonical: "/contact" },
+  openGraph: {
+    title: "Contact · Akanksha Tyagi",
+    url: "/contact",
+    images: ["/og.png"],
+  },
 };
 
 export default function ContactPage() {

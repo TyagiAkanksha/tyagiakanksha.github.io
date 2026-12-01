@@ -8,7 +8,6 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
-      aria-label="Toggle color theme"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
       className="link cursor-pointer text-faint hover:text-fg"
     >
