@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Newsreader } from "next/font/google";
+import { Footer } from "@/components/footer";
+import { SiteHeader } from "@/components/site-header";
 import { ThemeProvider } from "@/components/theme-provider";
 import { site } from "@/data/site";
 import "./globals.css";
@@ -50,7 +52,13 @@ export default function RootLayout({
     // suppressHydrationWarning: next-themes mutates <html data-theme> pre-paint
     <html lang="en" suppressHydrationWarning className={`${newsreader.variable} ${inter.variable}`}>
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <div className="mx-auto w-full max-w-[680px] px-5 sm:px-8">
+            <SiteHeader />
+            <main>{children}</main>
+            <Footer />
+          </div>
+        </ThemeProvider>
       </body>
     </html>
   );

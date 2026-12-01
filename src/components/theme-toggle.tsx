@@ -1,7 +1,6 @@
 "use client";
 
 import { useTheme } from "next-themes";
-import { Moon, Sun } from "lucide-react";
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
@@ -11,12 +10,12 @@ export function ThemeToggle() {
       type="button"
       aria-label="Toggle color theme"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      className="inline-flex size-8 items-center justify-center text-muted transition-colors hover:text-accent"
+      className="link cursor-pointer text-faint hover:text-fg"
     >
-      {/* Both icons rendered; CSS picks one via [data-theme] — no mounted
-          state, no hydration mismatch, no flicker. */}
-      <Sun className="hidden size-4 dark:block" aria-hidden />
-      <Moon className="size-4 dark:hidden" aria-hidden />
+      {/* Both words rendered; CSS picks one via [data-theme], so the right
+          word shows before hydration with no flash. */}
+      <span className="dark:hidden">Dark mode</span>
+      <span className="hidden dark:inline">Light mode</span>
     </button>
   );
 }

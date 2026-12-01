@@ -3,7 +3,6 @@ import { FileDown } from "lucide-react";
 import { ButtonLink } from "@/components/button-link";
 import { ContactRows } from "@/components/contact-rows";
 import { EducationItem } from "@/components/education-item";
-import { Footer } from "@/components/footer";
 import { ProjectEntryList } from "@/components/project-entry";
 import { ProjectShelves } from "@/components/project-shelves";
 import { PublicationCard, TalkCard } from "@/components/publication-card";
@@ -195,7 +194,6 @@ export default function Home() {
           </div>
         </Section>
 
-        <Footer />
       </main>
       </div>
     </div>

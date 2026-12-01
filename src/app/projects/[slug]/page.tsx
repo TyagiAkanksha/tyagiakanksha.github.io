@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
 import { MdxContent } from "@/components/mdx-content";
 import { ProjectMaterials } from "@/components/project-materials";
 import { ProjectMeta } from "@/components/project-meta";
 import { TechChip } from "@/components/badge";
 import { getAllProjects, getProjectBySlug } from "@/lib/content";
-import { SHELVES } from "@/lib/shelves";
 
 // Static export: every slug is prerendered; unknown slugs 404 at build time.
 export const dynamicParams = false;
@@ -55,18 +52,11 @@ export default async function ProjectPage({
   const { slug } = await params;
   const project = getProjectBySlug(slug);
   if (!project) notFound();
-  const shelf = SHELVES.find((s) => s.id === project.category);
 
   return (
-    <article className="pt-10 sm:pt-14">
-      <Link
-        href={`/#${project.category}`}
-        className="inline-flex items-center gap-1.5 font-mono text-xs text-muted transition-colors hover:text-accent"
-      >
-        <ArrowLeft className="size-3.5" aria-hidden /> All projects{shelf ? ` · ${shelf.tab}` : ""}
-      </Link>
+    <article>
 
-      <header className="mt-6">
+      <header>
         <div className="mb-3 flex flex-wrap gap-1.5">
           {project.tags.map((tag) => (
             <TechChip key={tag}>{tag}</TechChip>
