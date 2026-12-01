@@ -7,7 +7,7 @@ export function ProjectMaterials({ items }: { items: Project["materials"] }) {
   return (
     <section className="mt-12 border-t border-line pt-8">
       {/* Same size and weight as the MDX body's h2 (prose h2 with the .prose-v1 overrides). */}
-      <h2 className="font-display text-2xl font-semibold tracking-[-0.01em]">
+      <h2 className="text-2xl font-medium">
         Materials
       </h2>
       <ul className="mt-4 space-y-3">
@@ -23,12 +23,12 @@ export function ProjectMaterials({ items }: { items: Project["materials"] }) {
                 {...(external
                   ? { target: "_blank", rel: "noopener noreferrer" }
                   : {})}
-                className="self-start text-sm text-accent underline-offset-4 transition-colors hover:text-accent-strong hover:underline"
+                className="link self-start text-[17px]"
               >
                 {item.label}
               </a>
               {item.note ? (
-                <span className="text-sm text-muted">{item.note}</span>
+                <span className="text-[15px] text-muted">{item.note}</span>
               ) : null}
             </li>
           );

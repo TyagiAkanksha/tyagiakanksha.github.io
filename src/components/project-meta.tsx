@@ -1,75 +1,37 @@
-import { ExternalLink, FileText } from "lucide-react";
-import type { Project } from "@/lib/content";
-import { GitHubIcon } from "@/components/social-links";
-import { TechChip } from "@/components/badge";
+import { joinList, type Project } from "@/lib/content";
 
-/** Plain label/value meta lines (v1 style) — no boxed card. */
+/** Three plain lines under a project's title: facts, links, what it's built with. */
 export function ProjectMeta({ project }: { project: Project }) {
+  const facts = [project.role, project.dates, project.team, project.kind]
+    .filter(Boolean)
+    .join(" · ");
   const links = [
-    project.links.github && {
-      href: project.links.github,
-      label: "Source",
-      icon: <GitHubIcon className="size-3.5" />,
-    },
-    project.links.paper && {
-      href: project.links.paper,
-      label: "Paper",
-      icon: <FileText className="size-3.5" aria-hidden />,
-    },
-    project.links.demo && {
-      href: project.links.demo,
-      label: "Live app",
-      icon: <ExternalLink className="size-3.5" aria-hidden />,
-    },
-  ].filter(Boolean) as { href: string; label: string; icon: React.ReactNode }[];
+    project.links.github && { href: project.links.github, label: "Source" },
+    project.links.paper && { href: project.links.paper, label: "Paper" },
+    project.links.demo && { href: project.links.demo, label: "Live app" },
+  ].filter(Boolean) as { href: string; label: string }[];
 
   return (
-    <dl className="space-y-3 border-y border-line py-4">
-      <MetaRow label="Role">{project.role}</MetaRow>
-      <MetaRow label="Timeline">{project.dates}</MetaRow>
-      {project.team ? <MetaRow label="Team">{project.team}</MetaRow> : null}
-      <MetaRow label="Stack">
-        <span className="flex flex-wrap gap-1.5">
-          {project.tech.map((t) => (
-            <TechChip key={t}>{t}</TechChip>
-          ))}
-        </span>
-      </MetaRow>
+    <div className="space-y-1 text-[16px] leading-relaxed">
+      <p className="text-muted">{facts}</p>
       {links.length > 0 ? (
-        <MetaRow label="Links">
-          <span className="flex flex-wrap gap-4">
-            {links.map((l) => (
+        <p>
+          {links.map((l, i) => (
+            <span key={l.href}>
+              {i > 0 ? <span className="text-faint"> · </span> : null}
               <a
-                key={l.href}
                 href={l.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-mono text-xs text-accent transition-colors hover:text-accent-strong"
+                className="link"
               >
-                {l.icon}
                 {l.label}
               </a>
-            ))}
-          </span>
-        </MetaRow>
+            </span>
+          ))}
+        </p>
       ) : null}
-    </dl>
-  );
-}
-
-function MetaRow({
-  label,
-  children,
-}: {
-  label: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4">
-      <dt className="w-24 shrink-0 font-mono text-[10px] uppercase tracking-[0.18em] text-faint">
-        {label}
-      </dt>
-      <dd className="text-sm text-fg">{children}</dd>
+      <p className="text-muted">{`Built with ${joinList(project.tech)}.`}</p>
     </div>
   );
 }

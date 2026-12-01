@@ -94,7 +94,7 @@ export function Figure({ src, alt, caption, width, height }: FigureProps) {
           target="_blank"
           rel="noopener noreferrer"
           aria-describedby={caption ? captionId : imageId}
-          className="mt-1 block w-fit py-1 font-mono text-xs text-accent underline decoration-accent/40 underline-offset-2 transition-colors hover:text-accent-strong"
+          className="link mt-1 block w-fit py-1 text-[14px] text-muted"
         >
           View full size<span className="sr-only"> (opens in a new tab)</span>
         </a>

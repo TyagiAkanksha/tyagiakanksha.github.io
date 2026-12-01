@@ -118,6 +118,12 @@ export function yearRange(dates: string): string {
   return first === last ? first : `${first} – ${last}`;
 }
 
+/** Plain English list: ["A", "B", "C"] → "A, B and C". */
+export function joinList(items: string[]): string {
+  if (items.length <= 1) return items.join("");
+  return `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
+}
+
 export function getProjectBySlug(slug: string): Project | undefined {
   return getAllProjects().find((p) => p.slug === slug);
 }

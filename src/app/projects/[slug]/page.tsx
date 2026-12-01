@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { MdxContent } from "@/components/mdx-content";
 import { ProjectMaterials } from "@/components/project-materials";
 import { ProjectMeta } from "@/components/project-meta";
-import { TechChip } from "@/components/badge";
 import { getAllProjects, getProjectBySlug } from "@/lib/content";
 
 // Static export: every slug is prerendered; unknown slugs 404 at build time.
@@ -55,22 +54,16 @@ export default async function ProjectPage({
 
   return (
     <article>
-
       <header>
-        <div className="mb-3 flex flex-wrap gap-1.5">
-          {project.tags.map((tag) => (
-            <TechChip key={tag}>{tag}</TechChip>
-          ))}
-        </div>
-        <h1 className="font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+        <h1 className="text-[34px] font-medium leading-tight">
           {project.title}
         </h1>
-        <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-muted">
+        <p className="mt-4 text-[19px] leading-[1.6] text-muted">
           {project.summary}
         </p>
       </header>
 
-      <div className="mt-8">
+      <div className="mt-6">
         <ProjectMeta project={project} />
       </div>
 
