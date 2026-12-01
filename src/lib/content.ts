@@ -110,6 +110,14 @@ export function projectYear(dates: string): string {
   return years.at(-1) ?? "";
 }
 
+/** First and last four-digit years: "Jun 2021 – Apr 2022" → "2021 – 2022". */
+export function yearRange(dates: string): string {
+  const years = dates.match(YEAR) ?? [];
+  const first = years[0] ?? "";
+  const last = years.at(-1) ?? "";
+  return first === last ? first : `${first} – ${last}`;
+}
+
 export function getProjectBySlug(slug: string): Project | undefined {
   return getAllProjects().find((p) => p.slug === slug);
 }

@@ -10,21 +10,16 @@
  */
 export function RedirectStub({ to, label }: { to: string; label: string }) {
   return (
-    <div className="mx-auto flex min-h-screen w-full max-w-3xl flex-col items-start justify-center px-5 sm:px-8">
+    <div>
       <meta httpEquiv="refresh" content={`0;url=${to}`} />
       <script
         dangerouslySetInnerHTML={{
           __html: `location.replace(${JSON.stringify(to)})`,
         }}
       />
-      <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
-        This page moved
-      </p>
-      <p className="mt-4 text-sm text-muted">
-        <a
-          href={to}
-          className="text-accent underline decoration-accent/40 underline-offset-2 transition-colors hover:text-accent-strong"
-        >
+      <p className="text-[19px] text-muted">
+        This page moved.{" "}
+        <a href={to} className="link text-fg">
           Continue to {label} →
         </a>
       </p>
